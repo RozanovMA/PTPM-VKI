@@ -3,23 +3,35 @@ import sys
 
 logging.basicConfig(
     level=logging.INFO,
-    filename="triangle.log",
+    filename="../triangle.log",
     filemode="w",
     encoding="utf-8",
     format="%(asctime)s - %(levelname)s - %(message)s")
 
-try:
-    stringA = float(input())
-    stringB = float(input())
-    stringC = float(input())
+def main():
+    try:
+        stringA = float(input())
+        stringB = float(input())
+        stringC = float(input())
 
-    logging.info(f"Получены стороны: A={stringA}, B={stringB}, C={stringC}")
+        logging.info(
+            f"Получены стороны: A={stringA}, B={stringB}, C={stringC}"
+        )
 
-except ValueError:
-    logging.error("Ошибка ввода: введено нечисловое значение")
-    print("")
-    print([(-2, -2), (-2, -2), (-2, -2)])
-    sys.exit()
+    except ValueError:
+        logging.error("Ошибка ввода: введено нечисловое значение")
+        print("")
+        print([(-2, -2), (-2, -2), (-2, -2)])
+        return
+
+    triangle_type = TriangleType(stringA, stringB, stringC)
+    coordinates = CoordinatesOfVertices(stringA, stringB, stringC)
+
+    print("Тип треугольника: " + triangle_type)
+    print("Координаты треугольника:", coordinates)
+
+    logging.info("Программа успешно завершила работу")
+
 
 def TriangleType(stringA, stringB, stringC):
 
@@ -89,11 +101,3 @@ def CoordinatesOfVertices(stringA, stringB, stringC):
     logging.info(f"Итоговые координаты: {coordinates}")
 
     return coordinates
-
-triangle_type = TriangleType(stringA, stringB, stringC)
-coordinates = CoordinatesOfVertices(stringA, stringB, stringC)
-
-print("Тип треугольника: " + triangle_type)
-print("Координаты треугольника:", coordinates)
-
-logging.info("Программа успешно завершила работу")
